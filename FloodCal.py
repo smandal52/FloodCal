@@ -168,7 +168,7 @@ class FloodCal:
         icon_path = ':/plugins/FloodCal/icon.png'
         self.add_action(
             icon_path,
-            text=self.tr(u''),
+            text=self.tr(u'FloodCal'),
             callback=self.run,
             parent=self.iface.mainWindow())
 
@@ -235,6 +235,7 @@ class FloodCal:
                 #getting geotransform
                 geot = data.GetGeoTransform()
                 band1 = data.GetRasterBand(1).ReadAsArray()
+                band1 = band1.astype(np.float32)
                 band1[band1 == 0] = np.nan
                 # Check if NaN values are present in the band
                 if np.isnan(band1).any():
@@ -265,11 +266,11 @@ class FloodCal:
                 #printing threshold value
                 self.dlg.set_threshold_value(round(threshold, 4))
                 #thresholding array
-                thresholded = np.where(band1 > threshold, 0, 1)
+                thresholded = np.where(band1 > threshold, 0, 1).astype(np.uint8)
 
                 ##====={need to add clipping here}======
                 nan_positions = np.isnan(band1)
-                thresholded[nan_positions] = band1[nan_positions]
+                thresholded[nan_positions] = 0   # NoData pixels (output NoData value is 0)
         
                 
                 # Check if the output path is defined
@@ -340,6 +341,7 @@ class FloodCal:
                 geot = data.GetGeoTransform()
                 band1 = data.GetRasterBand(1).ReadAsArray()
                 manual_thresholded = np.where(band1 > manual_value, 0, 1)
+                manual_thresholded[band1 == 0] = 0
                 if self.dlg.lineEdit.text():
                     out_imgpath = self.dlg.lineEdit.text()
                 else:
