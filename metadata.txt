@@ -1,0 +1,22 @@
+[general]
+name=FloodCal
+qgisMinimumVersion=3.0
+description=Calculate flood inundation and water mask from SAR data
+version=1.0
+author=NERIST
+email=smandal52@gmail.com
+
+about=Calculate flood inundation and water mask by providing preprocessed SAR data and a permanent water body layer.
+
+tracker=https://github.com/smandal52/FloodCal/issues
+repository=https://github.com/smandal52/FloodCal
+homepage=https://github.com/smandal52/FloodCal
+
+hasProcessingProvider=no
+changelog=1.0 - Initial release
+tags=flood, inundation, SAR, water mask, remote sensing, hydrology
+category=Raster
+icon=icon.png
+experimental=False
+deprecated=False
+server=False
